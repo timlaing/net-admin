@@ -5,8 +5,8 @@ Single-package Python repo (not a monorepo). Python >= 3.12, Flask 3, setuptools
 ## Commands
 
 ```sh
-. .venv/bin/activate          # venv already exists; deps: pip install -e '.[dev]'
-uv lock                       # after changing [project] deps; CI installs via `uv sync --locked`
+. .venv/bin/activate          # venv already exists; deps: uv sync --extra dev
+uv lock                       # after changing deps; CI installs via `uv sync --locked`
 ruff check .                  # lint (includes bandit-style "S" rules)
 ruff format --check .         # formatting, line-length 100
 mypy                          # strict; checks only the netadmin package, not tests
@@ -16,6 +16,11 @@ pytest                        # full suite with coverage gate
 
 Run these in that order before considering work done. `pre-commit install` hooks run
 ruff --fix, ruff-format and mypy automatically.
+
+Dev/test tools are listed **only** in `requirements-dev.txt`; `pyproject.toml` links
+that file as the dynamic `dev` extra, so CI (`uv sync --extra dev`), local installs and
+the isolated mypy pre-commit hook all resolve the same list. Runtime dependencies stay
+in `[project].dependencies`. After editing `requirements-dev.txt`, run `uv lock` again.
 
 - Single test: `pytest tests/test_dhcp_agent.py::test_name --no-cov -q`.
   `addopts` forces `--cov=netadmin --cov-fail-under=80`, so any partial run fails the

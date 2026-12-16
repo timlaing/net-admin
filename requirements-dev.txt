@@ -1,0 +1,18 @@
+# Single hand-maintained list of development / test dependencies for netadmin.
+#
+# pyproject.toml exposes these as the project's `dev` extra via its dynamic
+# optional-dependencies link. That one link is consumed by:
+#   - CI: `uv sync --locked --no-build --extra dev`
+#   - local dev: `uv sync --extra dev` / `pip install -e '.[dev]'`
+#   - isolated prek/pre-commit hooks: `uv run --active --with ".[dev]" ...`
+# Runtime dependencies are declared once in pyproject.toml [project].dependencies
+# and are pulled in by `.[dev]` automatically; do not duplicate them here.
+mypy>=1.15,<3
+pylint>=3.3,<5
+pytest>=8.3,<10
+pytest-cov>=6,<8
+PyYAML>=6,<7
+# Keep this pin in step with the `rev` of astral-sh/ruff-pre-commit in
+# .pre-commit-config.yaml (bump both together).
+ruff==0.17.6
+types-WTForms>=3.2

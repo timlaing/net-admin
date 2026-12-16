@@ -910,7 +910,7 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.3,<10" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=6,<8" },
     { name = "pyyaml", marker = "extra == 'dev'", specifier = ">=6,<7" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.9,<1" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = "==0.17.6" },
     { name = "types-wtforms", marker = "extra == 'dev'", specifier = ">=3.2" },
     { name = "wtforms", specifier = ">=3.2,<4" },
 ]
