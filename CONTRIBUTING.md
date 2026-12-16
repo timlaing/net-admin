@@ -18,9 +18,14 @@ Thanks for helping improve NetAdmin. This page is the short version; the
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-pip install -e '.[dev]'
+uv sync --extra dev   # dev tools come from requirements-dev.txt via the dynamic `dev` extra
 pre-commit install    # runs ruff + mypy automatically on commit
 ```
+
+Dev/test tools are declared only in `requirements-dev.txt`; `pyproject.toml` links that
+file as its `dev` extra. CI, local installs and the isolated mypy pre-commit hook all
+resolve that one list, so a dependency version is never hand-maintained twice. Runtime
+dependencies remain in `pyproject.toml` and are pulled in by `.[dev]` automatically.
 
 ## Checks
 

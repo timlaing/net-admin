@@ -158,13 +158,16 @@ for the step-by-step migration-day runbook (prepare, cutover, verify, rollback).
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-pip install -e '.[dev]'
+uv sync --extra dev   # dev tools come from requirements-dev.txt via the dynamic `dev` extra
 ruff check .
 ruff format --check .
 mypy
 pylint netadmin
 pytest
 ```
+
+Dev/test tools are listed only in `requirements-dev.txt`; `pyproject.toml` links it as
+the `dev` extra, so CI, local installs and the pre-commit mypy hook all share one list.
 
 ## CI and published containers
 

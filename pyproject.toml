@@ -18,17 +18,16 @@ dependencies = [
   "argon2-cffi>=23.1,<26",
   "cryptography>=50,<52",
 ]
+# Dev/test tools live only in requirements-dev.txt. The dynamic link below
+# exposes that file as this project's `dev` extra, so `.[dev]` (used by CI's
+# `uv sync --extra dev` and by the isolated pre-commit/prek hooks via
+# `uv run --active --with ".[dev]"`) resolves to a single source
+# instead of a second hand-maintained copy of the list. Runtime dependencies
+# are declared once above and are pulled in by `.[dev]` automatically.
+dynamic = ["optional-dependencies"]
 
-[project.optional-dependencies]
-dev = [
-  "mypy>=1.15,<3",
-  "pylint>=3.3,<5",
-  "pytest>=8.3,<10",
-  "pytest-cov>=6,<8",
-  "PyYAML>=6,<7",
-  "ruff>=0.9,<1",
-  "types-WTForms>=3.2",
-]
+[tool.setuptools.dynamic]
+optional-dependencies = {dev = {file = ["requirements-dev.txt"]}}
 
 [project.scripts]
 netadmin = "netadmin.wsgi:main"

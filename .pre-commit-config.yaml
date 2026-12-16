@@ -1,25 +1,35 @@
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.3
+    # Keep this rev in step with the ruff pin in requirements-dev.txt.
+    rev: v0.17.6
     hooks:
       - id: ruff-check
         args: [--fix]
       - id: ruff-format
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.20.2
+  - repo: local
     hooks:
+      # The mypy hook used to mirror pyproject.toml's runtime dependencies in
+      # `additional_dependencies` (Flask, Flask-WTF, WTForms, dnspython, httpx,
+      # argon2-cffi, cryptography, ...). That second hand-maintained list went
+      # stale on every dependency bump. Instead, the isolated python env
+      # supplied by prek / pre-commit carries only `uv`; `uv run --active`
+      # layers the ephemeral --with overlay onto that env (never the project
+      # .venv), and `.[dev]` pulls in the dev extra that pyproject.toml loads
+      # dynamically from requirements-dev.txt -- the single hand-maintained
+      # dependency list. A project requirement cannot be an
+      # additional_dependency directly: runners install those from a temp dir.
+      # Both pre-commit and prek run hooks from the repo root, so the relative
+      # `.[dev]` works for both (pre-commit does not expand prek's {config_dir}).
       - id: mypy
-        # Run bare `mypy` (per the pyproject packages config) instead of on
-        # filename args, so per-module overrides resolve consistently. The
-        # runtime dependencies mirror pyproject.toml because the hook runs in
-        # an isolated environment.
+        name: mypy (strict)
+        entry: uv
+        language: python
+        args:
+          - run
+          - --active
+          - --with
+          - ".[dev]"
+          - mypy
         pass_filenames: false
         additional_dependencies:
-          - Flask>=3.1,<4
-          - Flask-WTF>=1.2,<2
-          - WTForms>=3.2,<4
-          - dnspython>=2.7,<3
-          - httpx>=0.28,<1
-          - argon2-cffi>=23.1,<26
-          - cryptography>=50,<51
-          - types-WTForms>=3.2
+          - uv
