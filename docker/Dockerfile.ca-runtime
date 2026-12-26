@@ -1,5 +1,5 @@
-FROM smallstep/step-ca:0.30.2 AS ca
-FROM smallstep/step-cli:0.31.0 AS step
+FROM smallstep/step-ca:0.31.0 AS ca
+FROM smallstep/step-cli:0.31.1 AS step
 FROM python:3.14.5-alpine3.22
 ARG NETADMIN_BUILD_VERSION=unknown
 ENV NETADMIN_BUILD_VERSION=${NETADMIN_BUILD_VERSION}
