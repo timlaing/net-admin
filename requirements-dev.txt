@@ -15,4 +15,4 @@ PyYAML>=6.0.5,<7
 # Keep this pin in step with the `rev` of astral-sh/ruff-pre-commit in
 # .pre-commit-config.yaml (bump both together).
 ruff==0.17.8
-types-WTForms>=3.2
+types-WTForms>=3.3.0.20261226
